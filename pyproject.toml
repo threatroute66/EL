@@ -7,7 +7,7 @@ name = "el"
 version = "0.1.0"
 description = "EL — Edmond Locard. Multi-agent DFIR orchestrator for SANS SIFT."
 requires-python = ">=3.11"
-license = "Apache-2.0"
+license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [
     {name = "Murat Cakir", email = "muratc@tr66.net"},

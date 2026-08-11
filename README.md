@@ -937,15 +937,17 @@ shaped both the practice and the principles it leans on. Thanks to:
 
 ## License
 
-EL is licensed under the **Apache License, Version 2.0**. See
-[LICENSE](./LICENSE) for the full text.
+EL is licensed under the **GNU Affero General Public License v3.0 or later**
+(AGPL-3.0-or-later). See [LICENSE](./LICENSE) for the full text.
 
-Apache 2.0 is a permissive license: you may use, modify, and
-redistribute EL in any product (commercial or non-commercial) provided
-you preserve the copyright + license notices and mark any changes you
-make. Apache 2.0 also grants an express patent license from every
-contributor to every user — important for a DFIR tool that touches
-techniques some vendors hold patents on.
+The AGPL extends the GPL's share-alike obligation to *network* use: anyone
+who modifies EL and runs the modified version as a service (including
+internal tooling exposed over a network) must make the corresponding
+source available to users of that service. Pure internal use without
+modification is fine; so is unmodified redistribution. If you want to
+embed EL in a closed commercial product or SaaS and cannot comply with
+the AGPL's source-disclosure terms, contact the maintainer to discuss
+a commercial license.
 
 ### Third-party dependency license notices
 
@@ -966,16 +968,21 @@ flagged exception documented below for full disclosure.
 | `oletools` (olevba + rtfobj) | BSD-2-Clause | Office document deobfuscation |
 | `ppdeep` | LGPL-3.0 | ssdeep fuzzy hashing (library API, not linked) |
 | `imagehash` | BSD-2-Clause | Perceptual image hashing (stego-carrier detector) |
-| **`scapy`** | **GPL-2.0** | **pcap parsing in NetworkAnalyst — flagged, see note below** |
+| **`scapy`** | **GPL-2.0-only** | **pcap parsing in NetworkAnalyst — flagged, see note below** |
 
-**`scapy` (GPL-2.0) — explicit flag.** Scapy is the only non-MIT/BSD/
-Apache-family dependency. EL imports scapy's public API (no forking
+**`scapy` (GPL-2.0-only) — explicit flag.** Scapy is the only non-MIT/
+BSD/Apache-family dependency. EL imports scapy's public API (no forking
 of its source, no static linking) and uses it in a single wrapper
-module (`el/skills/scapy_pcap.py`) with normal Python function calls;
-the combined work is distributed under Apache-2.0 while scapy retains
-its GPL-2.0 grant. This is consistent with how other Apache-2.0
-projects (e.g. the Zeek control surface) ship scapy helpers. Operators
-who need a GPL-free installation can remove `scapy` from
+module (`el/skills/scapy_pcap.py`) with normal Python function calls.
+EL does not redistribute scapy — pip installs it separately from PyPI
+under its own GPL-2.0 grant, and EL is distributed on its own under
+AGPL-3.0-or-later. Note that GPL-2.0-*only* is not compatible with
+AGPL-3.0 for a *combined* distributed work (EL's "or later" does not
+help here, because scapy's grant has no "or later" clause). If you
+redistribute an EL installation as a single combined artifact — a
+container image, a bundled appliance, a VM image — drop scapy rather
+than shipping the combination. Operators who need a GPL-free
+installation can likewise remove `scapy` from
 `pyproject.toml`'s `dependencies` list; `NetworkAnalyst` falls back to
 Zeek-only pcap replay (Zeek is BSD-3-Clause) and emits
 `confidence="insufficient"` only on DNS/TLS-SNI extraction, which the
